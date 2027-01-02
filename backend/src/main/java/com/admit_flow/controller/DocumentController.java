@@ -17,6 +17,8 @@ import org.springframework.web.multipart.MultipartFile;
 import com.admit_flow.entity.Document;
 import com.admit_flow.service.DocumentService;
 
+@CrossOrigin(origins = "http://localhost:5173")
+
 @RestController
 @RequestMapping("/api/applications/{applicationId}/documents")
 public class DocumentController {
