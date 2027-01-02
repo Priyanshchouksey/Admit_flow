@@ -15,8 +15,12 @@ public class SecurityConfig {
             .csrf(csrf -> csrf.disable())
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.POST, "/api/applications").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/applications/*/documents").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/applications/*/documents").permitAll()
                 .anyRequest().authenticated()
             );
+        http.httpBasic(org.springframework.security.config.Customizer.withDefaults());
         return http.build();
+        
     }
 }
